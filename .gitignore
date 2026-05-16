@@ -1,0 +1,11 @@
+data/raw/
+data/processed/
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+logs/
+__pycache__/
+*.pyc
+*.zip
+.ipynb_checkpoints/

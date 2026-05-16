@@ -1,0 +1,55 @@
+project:
+  name: "DigitSense"
+  version: "1.0.0"
+  seed: 42
+
+data:
+  kaggle_path: "data/raw/train.csv"
+  processed_path: "data/processed/"
+  train_ratio: 0.60
+  val_ratio: 0.20
+  test_ratio: 0.20
+  num_workers: 2
+  pin_memory: true
+
+model:
+  input_size: 784
+  hidden_layers: [512, 256, 128]
+  output_size: 10
+  activation: "gelu"          # options: relu, leaky_relu, gelu, elu, selu, mish, silu
+  dropout_rate: 0.3
+  use_batch_norm: true
+  weight_init: "he"           # options: he, xavier, default
+
+training:
+  batch_size: 128
+  max_epochs: 50
+  learning_rate: 0.001
+  optimizer: "adamw"          # options: adam, adamw, sgd, rmsprop
+  weight_decay: 0.01
+  momentum: 0.9               # used only for sgd
+  scheduler: "cosine"         # options: cosine, plateau, onecycle, step
+  loss_function: "cross_entropy"  # options: cross_entropy, nll, focal
+  label_smoothing: 0.1
+  gradient_clip_val: 1.0
+
+callbacks:
+  early_stopping:
+    monitor: "val/loss"
+    patience: 10
+    mode: "min"
+  checkpoint:
+    monitor: "val/accuracy"
+    mode: "max"
+    save_top_k: 1
+    filename: "best-{epoch:02d}-{val/accuracy:.4f}"
+
+logging:
+  use_wandb: false            # set true if you have a wandb account
+  wandb_project: "digitsense"
+  log_every_n_steps: 10
+
+paths:
+  checkpoints: "checkpoints/"
+  logs: "logs/"
+  outputs: "outputs/"

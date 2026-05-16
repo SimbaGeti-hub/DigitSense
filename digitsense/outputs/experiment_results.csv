@@ -1,0 +1,7 @@
+experiment,optimizer,activation,batch_size,learning_rate,dropout_rate,test_accuracy,test_f1
+adam_leaky_relu,adam,leaky_relu,128,0.001,0.3,0.98524,0.98515
+adamw_gelu_small_batch,adamw,gelu,64,0.001,0.3,0.98333,0.98324
+baseline_adamw_gelu,adamw,gelu,128,0.001,0.3,0.98238,0.98225
+sgd_relu,sgd,relu,128,0.01,0.3,0.98083,0.98073
+adamw_gelu_high_dropout,adamw,gelu,128,0.001,0.5,0.97833,0.97816
+adamw_mish_low_dropout,adamw,mish,256,0.0005,0.2,0.97786,0.97767
